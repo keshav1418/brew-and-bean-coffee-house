@@ -33,7 +33,7 @@ To run only one server, start Django with `backend\venv\Scripts\python.exe backe
 
 ## Database and admin
 
-Django uses SQLite at `backend/db.sqlite3`. Apply schema changes with:
+Django uses SQLite at `backend/db.sqlite3` for local development. Apply schema changes with:
 
 ```powershell
 backend\venv\Scripts\python.exe backend\manage.py migrate
@@ -53,18 +53,18 @@ Create an admin account and open the Django admin at <http://127.0.0.1:8000/admi
 backend\venv\Scripts\python.exe backend\manage.py createsuperuser
 ```
 
-## API
+## REST API
 
 - `GET /api/menu/` — list available menu items
 - `POST /api/orders/` — place an order
 - `GET /api/orders/?phone=<phone>` — retrieve orders for a phone number
 - `POST /api/contact/` — submit a contact message
 
-The Vite development server proxies `/api` requests to Django at `http://127.0.0.1:8000`.
+The Vite development server proxies `/api` requests to Django at `http://127.0.0.1:8000`. For a deployed frontend, set `VITE_API_URL` to the backend origin plus `/api`, with no trailing slash.
 
 ## Deploy to Render
 
-Push the latest code to the GitHub branch you plan to deploy; Render only deploys commits that have been pushed. Then create a persistent Render PostgreSQL database, a Django Web Service, and a Static Site from that repository.
+Push the latest code to the GitHub branch you plan to deploy; Render only deploys commits that have been pushed. Create a persistent Render PostgreSQL database, a Django Web Service, and a Static Site from that repository.
 
 ### Django Web Service
 
@@ -78,8 +78,7 @@ Push the latest code to the GitHub branch you plan to deploy; Render only deploy
   - `DATABASE_URL`: the database's internal connection URL
   - `CORS_ALLOWED_ORIGINS`: the frontend origin, such as `https://brew-bean-frontend.onrender.com`
 
-After the first successful deployment, open the backend service Shell and run `python manage.py seed_menu` once to populate the catalog.
-Create the production admin account from the same Shell with `python manage.py createsuperuser`. Keep the database URL private.
+After the first successful deployment, open the backend service Shell and run `python manage.py seed_menu` once to populate the catalog. Create the production admin account from the same Shell with `python manage.py createsuperuser`.
 
 ### React Static Site
 
@@ -89,7 +88,7 @@ Create the production admin account from the same Shell with `python manage.py c
 - Set `VITE_API_URL` to the backend origin plus `/api`, for example `https://brew-bean-api.onrender.com/api` (no trailing slash).
 - Add a rewrite from `/*` to `/index.html` so React Router routes load directly.
 
-`DATABASE_URL` is required when `DJANGO_DEBUG=false`; SQLite is only used for local development. Select a plan that provides a persistent PostgreSQL database, and review provider pricing before creating services. Keep credentials in Render environment variables, not in this repository.
+`DATABASE_URL` is required when `DJANGO_DEBUG=false`; SQLite is only used for local development. Select a plan that provides a persistent PostgreSQL database and review provider pricing before creating services. Keep credentials in Render environment variables, not in this repository.
 
 ### Before taking real customer orders
 
