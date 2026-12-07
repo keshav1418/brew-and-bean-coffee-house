@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useCart } from "../context/CartContext";
+import { useCart } from "../context/useCart";
 import "./ItemModel.css";
 
 export default function ItemModal({ item, onClose }) {

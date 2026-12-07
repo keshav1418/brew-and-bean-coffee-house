@@ -23,10 +23,13 @@ class MenuItem(models.Model):
         on_delete=models.CASCADE,
     )
     tags = models.JSONField(default=list, blank=True)
+    dietary = models.JSONField(default=list, blank=True)
     image = models.URLField(max_length=500)
     sizes = models.JSONField(default=list, blank=True)
     milk_options = models.JSONField(default=list, blank=True)
     extras = models.JSONField(default=list, blank=True)
+    is_popular = models.BooleanField(default=False)
+    is_new = models.BooleanField(default=False)
     is_available = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
 

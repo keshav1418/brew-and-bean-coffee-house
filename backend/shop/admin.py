@@ -17,8 +17,8 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(MenuItem)
 class MenuItemAdmin(admin.ModelAdmin):
-    list_display = ('name', 'category', 'price', 'is_available')
-    list_filter = ('category', 'is_available')
+    list_display = ('name', 'category', 'price', 'is_popular', 'is_new', 'is_available')
+    list_filter = ('category', 'is_popular', 'is_new', 'is_available')
     search_fields = ('name', 'slug')
     prepopulated_fields = {'slug': ('name',)}
 

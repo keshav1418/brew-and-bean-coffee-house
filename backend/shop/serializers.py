@@ -7,6 +7,8 @@ class MenuItemSerializer(serializers.ModelSerializer):
     id = serializers.CharField(source='slug')
     category = serializers.CharField(source='category.name')
     milkOptions = serializers.JSONField(source='milk_options')
+    isPopular = serializers.BooleanField(source='is_popular')
+    isNew = serializers.BooleanField(source='is_new')
 
     class Meta:
         model = MenuItem
@@ -17,10 +19,13 @@ class MenuItemSerializer(serializers.ModelSerializer):
             'price',
             'category',
             'tags',
+            'dietary',
             'image',
             'sizes',
             'milkOptions',
             'extras',
+            'isPopular',
+            'isNew',
         ]
 
 
@@ -66,6 +71,11 @@ class OrderCreateSerializer(serializers.Serializer):
             )
 
         order_id = f'BB-{uuid.uuid4().hex[:8].upper()}'
+        calculated_total = sum(
+            item['lineTotal'] * item['qty']
+            for item in validated_data['items']
+        )
+
         order = Order.objects.create(
             order_id=order_id,
             customer_name=customer['name'].strip(),
@@ -73,7 +83,7 @@ class OrderCreateSerializer(serializers.Serializer):
             customer_address=address.strip(),
             notes=customer.get('notes', '').strip(),
             order_mode=order_mode,
-            total=validated_data['total'],
+            total=calculated_total,
         )
 
         for item in validated_data['items']:

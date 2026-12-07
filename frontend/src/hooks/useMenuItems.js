@@ -2,16 +2,20 @@ import { useEffect, useState } from 'react'
 import { fetchMenuItems } from '../api/client'
 
 function normalizeMenuItem(item) {
-  const categoryName = String(item.category ?? '').toLowerCase()
+  const rawCategory = String(item.category ?? '').toLowerCase()
+  const categoryName = ['drinks', 'food', 'new-drinks'].includes(rawCategory)
+    ? rawCategory
+    : rawCategory.includes('coffee') || rawCategory.includes('drink')
+      ? 'drinks'
+      : rawCategory.includes('pastry') || rawCategory.includes('food')
+        ? 'food'
+        : rawCategory
   const tags = Array.isArray(item.tags) ? item.tags : []
 
   return {
     ...item,
-    category: categoryName.includes('coffee') || categoryName.includes('drink')
-      ? 'drinks'
-      : categoryName.includes('pastry') || categoryName.includes('food')
-        ? 'food'
-        : categoryName,
+    price: Number(item.price ?? 0),
+    category: categoryName,
     tags,
     dietary: Array.isArray(item.dietary) ? item.dietary : [],
     isPopular: Boolean(item.isPopular) || tags.some((tag) => /popular|bestseller/i.test(tag)),

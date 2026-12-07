@@ -1,4 +1,4 @@
-import { useContext, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { createOrder, fetchOrderHistory } from '../api/client'
 import {
   CartContext,
@@ -6,12 +6,6 @@ import {
   PHONE_KEY,
   loadOrderHistory,
 } from './cartStorage'
-
-export function useCart() {
-  const ctx = useContext(CartContext)
-  if (!ctx) throw new Error('useCart must be used within CartProvider')
-  return ctx
-}
 
 const normalizeOrder = (order) => {
   if (!order) return null
