@@ -5,6 +5,7 @@ __pycache__/
 *.db
 venv/
 backend/venv/
+backend/staticfiles/
 
 # Environment files
 .env*
